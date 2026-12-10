@@ -1,0 +1,27 @@
+{
+  "name": "cloudpulse-x402",
+  "version": "1.0.0",
+  "description": "Cloud egress shock, AWS NAT tax & H100/A100 GPU arbitrage oracle. Free simulator + $0.01 Base USDC x402 API, MCP server & $19 Infra Guard Kit.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "cloudpulse-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "cloud-egress",
+    "gpu-arbitrage",
+    "cloudflare-r2",
+    "vercel-pricing",
+    "aws-nat-gateway",
+    "runpod-vs-vastai",
+    "finops",
+    "x402",
+    "mcp",
+    "base-usdc"
+  ],
+  "license": "MIT"
+}

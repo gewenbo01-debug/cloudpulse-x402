@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/cloudpulse-x402",
+  "title": "CloudPulse x402",
+  "description": "Cloud egress shock, AWS NAT tax, and H100/A100 GPU cost arbitrage engine via MCP & x402.",
+  "websiteUrl": "https://cloudpulse.psyverse.fun",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/cloudpulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cloudpulse.psyverse.fun/mcp"
+    }
+  ]
+}
