@@ -1,4 +1,6 @@
 # CloudPulse x402 · Cloud Egress Shock & GPU Arbitrage Oracle
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-cloudpulse-x402-05ecfa8d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-cloudpulse-x402-05ecfa8d)
+
 
 > 5 TB egress burns **$629/mo** on Vercel Pro and **$594/mo** on AWS NAT Gateway, but offloading static objects to Cloudflare R2 (`$17/mo`) or Hetzner 20 TB nodes (`$16.50/mo`) cuts monthly bandwidth bills by **97%**.
 
