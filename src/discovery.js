@@ -101,16 +101,20 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Zero-dependency Cloud Egress Shock, AWS NAT Tax, GPU Cloud Arbitrage & Live Cache Probe API.",
+      "x-guidance":
+        "Use FREE GET /api/simulate, /api/probe, or /api/sample/egress-audit first. Use PAID GET/POST /api/egress-audit ($0.01) or /api/gpu-arbitrage ($0.01) via Base USDC x402.",
+      contact: { name: "GeWenbo (gewenbo.eth)", url: "https://psyverse.fun/payment" },
     },
     servers: [{ url: baseUrl }],
     paths: {
-      "/api/health": { get: { summary: "Health check", responses: { 200: { description: "Healthy" } } } },
+      "/api/health": { get: { summary: "Health check", security: [], responses: { 200: { description: "Healthy" } } } },
       "/api/sample/egress-audit": {
-        get: { summary: "Free sample 5 TB egress & AWS NAT Gateway cost breakdown", responses: { 200: { description: "JSON breakdown" } } },
+        get: { summary: "Free sample 5 TB egress & AWS NAT Gateway cost breakdown", security: [], responses: { 200: { description: "JSON breakdown" } } },
       },
       "/api/simulate": {
         get: {
           summary: "Free interactive 10-provider Cloud Egress & GPU Arbitrage comparison",
+          security: [],
           parameters: [
             { name: "egressGb", in: "query", schema: { type: "number", default: 5000 } },
             { name: "storageGb", in: "query", schema: { type: "number", default: 500 } },
@@ -123,6 +127,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/probe": {
         get: {
           summary: "Free SSRF-protected live URL CDN, compression & egress cost probe",
+          security: [],
           parameters: [{ name: "url", in: "query", schema: { type: "string", format: "uri" } }],
           responses: { 200: { description: "Live probe telemetry" } },
         },
@@ -130,6 +135,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/egress-audit": {
         get: {
           summary: "Paid ($0.01 Base USDC x402) 10-Provider Cloud Egress, NAT Tax & Optional URL Probe Audit",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
           parameters: [
             { name: "egressGb", in: "query", schema: { type: "number", default: 5000 } },
             { name: "storageGb", in: "query", schema: { type: "number", default: 500 } },
@@ -143,6 +152,14 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         },
         post: {
           summary: "Paid ($0.01 Base USDC x402) 10-Provider Cloud Egress Audit (POST)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
+          requestBody: {
+            required: false,
+            content: { "application/json": { schema: { type: "object", properties: { egressGb: { type: "number", default: 5000 }, storageGb: { type: "number", default: 500 }, natGb: { type: "number", default: 2000 }, url: { type: "string", format: "uri" } } } } },
+          },
           responses: {
             200: { description: "Full cloud egress audit" },
             402: { description: "x402 Payment Required ($0.01 Base USDC)" },
@@ -152,6 +169,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/gpu-arbitrage": {
         get: {
           summary: "Paid ($0.01 Base USDC x402) 6-Provider GPU Arbitrage & Auto-Idle Burn Matrix",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
           parameters: [
             { name: "gpuModel", in: "query", schema: { type: "string", default: "h100_80gb" } },
             { name: "gpuCount", in: "query", schema: { type: "integer", default: 1 } },
@@ -165,6 +186,14 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         },
         post: {
           summary: "Paid ($0.01 Base USDC x402) GPU Arbitrage Audit (POST)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
+          requestBody: {
+            required: false,
+            content: { "application/json": { schema: { type: "object", properties: { gpuModel: { type: "string", default: "h100_80gb" }, gpuCount: { type: "integer", default: 1 }, hoursPerDay: { type: "number", default: 8 }, idlePct: { type: "number", default: 45 } } } } },
+          },
           responses: {
             200: { description: "GPU arbitrage matrix" },
             402: { description: "x402 Payment Required ($0.01 Base USDC)" },
@@ -172,13 +201,13 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         },
       },
       "/api/kit-manifest": {
-        get: { summary: "Inspect $19 CloudPulse Infra Guard Kit v1.0 file manifest", responses: { 200: { description: "Manifest JSON" } } },
+        get: { summary: "Inspect $19 CloudPulse Infra Guard Kit v1.0 file manifest", security: [], responses: { 200: { description: "Manifest JSON" } } },
       },
       "/api/verify-tx": {
-        post: { summary: "Verify 5-chain USDC/USDT tx hash to unlock $19 Infra Guard Kit ZIP", responses: { 200: { description: "License token and download URL" } } },
+        post: { summary: "Verify 5-chain USDC/USDT tx hash to unlock $19 Infra Guard Kit ZIP", security: [], responses: { 200: { description: "License token and download URL" } } },
       },
       "/mcp": {
-        post: { summary: "Streamable HTTP MCP server (4 read-only annotated tools)", responses: { 200: { description: "JSON-RPC response" } } },
+        post: { summary: "Streamable HTTP MCP server (4 read-only annotated tools)", security: [], responses: { 200: { description: "JSON-RPC response" } } },
       },
     },
   };
